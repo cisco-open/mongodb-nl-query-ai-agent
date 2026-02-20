@@ -20,8 +20,8 @@ Before you begin, ensure you have:
 
 ### Option A: Using GitHub Web Interface
 
-1. Go to https://github.com/organizations/cisco-it-supply-chain/repositories/new
-2. Repository name: `mongodb_agent_distribution_general`
+1. Go to https://github.com/organizations/cisco-open/repositories/new
+2. Repository name: `mongodb-nl-query-ai-agent`
 3. Description: "AI-powered agent for querying MongoDB databases using natural language"
 4. Visibility: Choose **Public** or **Private** based on your requirements
 5. **DO NOT** initialize with README, .gitignore, or license (we already have these)
@@ -30,7 +30,7 @@ Before you begin, ensure you have:
 ### Option B: Using GitHub CLI
 
 ```bash
-gh repo create cisco-it-supply-chain/mongodb_agent_distribution_general \
+gh repo create cisco-open/mongodb-nl-query-ai-agent \
   --public \
   --description "AI-powered agent for querying MongoDB databases using natural language"
 ```
@@ -49,7 +49,7 @@ cd /Users/prakalam/mongodb-agent-public
 git remote remove origin
 
 # Add new remote
-git remote add origin https://github.com/cisco-it-supply-chain/mongodb_agent_distribution_general.git
+git remote add origin https://github.com/cisco-open/mongodb-nl-query-ai-agent.git
 
 # Stage all new files
 git add -A
@@ -119,7 +119,7 @@ pip install dist/mongodb_agent_ai-1.0.0-py3-none-any.whl
 
 ### 4.3 Add Secret to GitHub
 
-1. Go to https://github.com/cisco-it-supply-chain/mongodb_agent_distribution_general/settings/secrets/actions
+1. Go to https://github.com/cisco-open/mongodb-nl-query-ai-agent/settings/secrets/actions
 2. Click "New repository secret"
 3. Name: `PYPI_API_TOKEN`
 4. Value: Paste your PyPI token
@@ -259,7 +259,7 @@ To release new versions:
 ## 📞 Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/cisco-it-supply-chain/mongodb_agent_distribution_general/issues
+- GitHub Issues: https://github.com/cisco-open/mongodb-nl-query-ai-agent/issues
 - Documentation: See `/docs` folder
 
 ---
@@ -268,7 +268,7 @@ For issues or questions:
 
 ```bash
 # Push code
-git remote add origin https://github.com/cisco-it-supply-chain/mongodb_agent_distribution_general.git
+git remote add origin https://github.com/cisco-open/mongodb-nl-query-ai-agent.git
 git push -u origin main
 
 # Build package

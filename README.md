@@ -2,7 +2,8 @@
 
 **Version:** 1.0.0  
 **License:** MIT  
-**Package:** mongodb-nl-query-ai-agent
+**Package:** mongodb-nl-query-ai-agent  
+**GitHub:** https://github.com/cisco-open/mongodb-nl-query-ai-agent
 
 A powerful AI-powered agent for querying MongoDB databases using natural language. Built with LangGraph and supporting multiple LLM providers.
 

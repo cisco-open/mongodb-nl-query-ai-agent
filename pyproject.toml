@@ -50,10 +50,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/praveenk20/mongodb-agent-ai"
-Documentation = "https://github.com/praveenk20/mongodb-agent-ai/tree/main/docs"
-Repository = "https://github.com/praveenk20/mongodb-agent-ai"
-"Bug Tracker" = "https://github.com/praveenk20/mongodb-agent-ai/issues"
+Homepage = "https://github.com/cisco-open/mongodb-nl-query-ai-agent"
+Documentation = "https://github.com/cisco-open/mongodb-nl-query-ai-agent/tree/main/docs"
+Repository = "https://github.com/cisco-open/mongodb-nl-query-ai-agent"
+"Bug Tracker" = "https://github.com/cisco-open/mongodb-nl-query-ai-agent/issues"
 
 [project.scripts]
 mongodb-agent = "mongodb_agent.cli:main"

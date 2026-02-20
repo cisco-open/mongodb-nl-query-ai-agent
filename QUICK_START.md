@@ -304,7 +304,7 @@ pip install mongodb_agent-1.0.0-py3-none-any.whl --force-reinstall
 
 - **Documentation**: See `docs/` folder
 - **Examples**: See `examples/` folder
-- **Issues**: [GitHub Issues](https://github.com/your-org/mongodb-agent/issues)
+- **Issues**: [GitHub Issues](https://github.com/cisco-open/mongodb-nl-query-ai-agent/issues)
 - **Troubleshooting**: [TROUBLESHOOTING.md](./docs/TROUBLESHOOTING.md)
 
 ---
