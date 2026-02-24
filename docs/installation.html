@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Installation - MongoDB Agent AI</title>
+    <title>Installation - MongoDB NL Query AI Agent</title>
     <style>
         * {
             margin: 0;
@@ -156,7 +156,7 @@
 <body>
     <div class="nav">
         <div><a href="index.html">← Back to Documentation Hub</a></div>
-        <div>MongoDB Agent AI - Installation</div>
+        <div>MongoDB NL Query AI Agent - Installation</div>
     </div>
 
     <div class="container">
@@ -178,7 +178,7 @@
         <p>Use the interactive setup script for guided installation:</p>
 
         <pre><code># Navigate to distribution directory
-cd mongodb-agent-ai
+cd mongodb-nl-query-ai-agent
 
 # Run setup script
 chmod +x setup.sh
@@ -195,7 +195,7 @@ chmod +x setup.sh
 
         <div class="success-box">
             <strong>✅ Expected Output:</strong>
-            <pre><code>✅ MongoDB Agent installed successfully!
+            <pre><code>✅ MongoDB NL Query AI Agent installed successfully!
 ✅ Configuration file created: .env
 ✅ Server ready to start: python3 -m mongodb_agent.api</code></pre>
         </div>
@@ -215,10 +215,10 @@ venv\Scripts\activate</code></pre>
 
         <h3>Step 2: Install Wheel Package</h3>
         <pre><code># Navigate to distribution directory
-cd mongodb-agent-ai
+cd mongodb-nl-query-ai-agent
 
 # Install the wheel
-pip3 install mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
+pip3 install mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl</code></pre>
 
         <div class="info-box">
             <strong>📦 Package Size:</strong> ~70KB wheel file contains all dependencies
@@ -226,25 +226,25 @@ pip3 install mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
 
         <h3>Step 3: Verify Installation</h3>
         <pre><code># Check installed packages
-pip3 list | grep mongodb-agent-ai
+pip3 list | grep mongodb-nl-query-ai-agent
 
 # Expected output:
-# mongodb-agent-ai    1.0.0</code></pre>
+# mongodb-nl-query-ai-agent    1.0.0</code></pre>
 
         <h2>🔄 Reinstalling or Upgrading</h2>
         <p>If you need to reinstall or upgrade the package:</p>
 
         <h3>Using Reinstall Script:</h3>
-        <pre><code>cd mongodb-agent-ai
+        <pre><code>cd mongodb-nl-query-ai-agent
 chmod +x reinstall.sh
 ./reinstall.sh</code></pre>
 
         <h3>Manual Reinstall:</h3>
         <pre><code># Uninstall old version
-pip3 uninstall mongodb-agent-ai -y
+pip3 uninstall mongodb-nl-query-ai-agent -y
 
 # Install new version
-pip3 install --force-reinstall mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
+pip3 install --force-reinstall mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl</code></pre>
 
         <h2>🧪 Installation Verification</h2>
         
@@ -255,11 +255,11 @@ pip3 install --force-reinstall mongodb_agent_ai-1.0.0-py3-none-any.whl</code></p
         <pre><code>python3 -m mongodb_agent.api --help</code></pre>
 
         <h3>Test 3: Dependency Check</h3>
-        <pre><code>pip3 show mongodb-agent-ai</code></pre>
+        <pre><code>pip3 show mongodb-nl-query-ai-agent</code></pre>
 
         <div class="success-box">
             <strong>✅ Expected Output:</strong>
-            <pre><code>Name: mongodb-agent-ai
+            <pre><code>Name: mongodb-nl-query-ai-agent
 Version: 1.0.0
 Summary: Natural language interface for MongoDB using AI agents
 Author: Cisco Systems, Inc. and its affiliates
@@ -279,7 +279,7 @@ python3.12 --version
 # Use specific version
 python3.10 -m venv venv
 source venv/bin/activate
-pip3 install mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
+pip3 install mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl</code></pre>
         </div>
 
         <h2>🔧 Troubleshooting Installation</h2>
@@ -288,7 +288,7 @@ pip3 install mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
         <p><strong>Solution:</strong></p>
         <ol>
             <li>Ensure virtual environment is activated: <code>source venv/bin/activate</code></li>
-            <li>Reinstall: <code>pip3 install --force-reinstall mongodb_agent_ai-1.0.0-py3-none-any.whl</code></li>
+            <li>Reinstall: <code>pip3 install --force-reinstall mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl</code></li>
             <li>Check Python path: <code>python3 -c "import sys; print(sys.path)"</code></li>
         </ol>
 
@@ -297,18 +297,18 @@ pip3 install mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
         <pre><code># Don't use sudo with pip in virtual environment
 # Instead, ensure venv is activated:
 source venv/bin/activate
-pip3 install mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
+pip3 install mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl</code></pre>
 
         <h3>Issue: Wheel file not found</h3>
         <p><strong>Solution:</strong></p>
         <pre><code># Verify wheel file exists
-ls -lh mongodb-agent-ai/*.whl
+ls -lh mongodb-nl-query-ai-agent/*.whl
 
-# Expected: mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
+# Expected: mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl</code></pre>
 
         <h2>📁 Installation Directory Structure</h2>
-        <pre><code>mongodb-agent-ai/
-├── mongodb_agent_ai-1.0.0-py3-none-any.whl  # Package
+        <pre><code>mongodb-nl-query-ai-agent/
+├── mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl  # Package
 ├── setup.sh                                  # Setup script
 ├── reinstall.sh                              # Reinstall script
 ├── .env.template                             # Config template

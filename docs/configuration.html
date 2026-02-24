@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configuration - MongoDB Agent AI</title>
+    <title>Configuration - MongoDB NL Query AI Agent</title>
     <style>
         * {
             margin: 0;
@@ -155,12 +155,12 @@
 <body>
     <div class="nav">
         <div><a href="index.html">← Back to Documentation Hub</a></div>
-        <div>MongoDB Agent AI - Configuration</div>
+        <div>MongoDB NL Query AI Agent - Configuration</div>
     </div>
 
     <div class="container">
         <h1>⚙️ Configuration</h1>
-        <p>Configure MongoDB Agent AI using environment variables in a <code>.env</code> file.</p>
+        <p>Configure MongoDB NL Query AI Agent using environment variables in a <code>.env</code> file.</p>
 
         <h2 id="direct-connection">🔌 Direct Connection Setup</h2>
         <p><strong>Recommended for:</strong> Quick setup, standalone applications, low latency</p>
@@ -233,7 +233,7 @@ LOG_LEVEL=INFO</code></pre>
 python3 -m mongodb_agent.api
 
 # Expected output:
-INFO:     MongoDB Agent starting...
+INFO:     MongoDB NL Query AI Agent starting...
 INFO:     Connection type: direct
 INFO:     Connected to MongoDB: your_database_name
 INFO:     Server running on http://0.0.0.0:8000</code></pre>
@@ -292,7 +292,7 @@ LOG_LEVEL=INFO</code></pre>
 python3 -m mongodb_agent.api
 
 # Expected output:
-INFO:     MongoDB Agent starting...
+INFO:     MongoDB NL Query AI Agent starting...
 INFO:     Connection type: mcp
 INFO:     MCP endpoint: http://localhost:3000/mongodb/query
 INFO:     OAuth token acquired

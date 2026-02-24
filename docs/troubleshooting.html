@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Troubleshooting - MongoDB Agent AI</title>
+    <title>Troubleshooting - MongoDB NL Query AI Agent</title>
     <style>
         * {
             margin: 0;
@@ -155,12 +155,12 @@
 <body>
     <div class="nav">
         <div><a href="index.html">← Back to Documentation Hub</a></div>
-        <div>MongoDB Agent AI - Troubleshooting</div>
+        <div>MongoDB NL Query AI Agent - Troubleshooting</div>
     </div>
 
     <div class="container">
         <h1>🔧 Troubleshooting</h1>
-        <p>Common issues and solutions for MongoDB Agent AI.</p>
+        <p>Common issues and solutions for MongoDB NL Query AI Agent.</p>
 
         <h2 id="connection-errors">🔌 Connection Errors</h2>
 
@@ -312,7 +312,7 @@ ERROR: Required environment variables missing</code></pre>
                         <pre><code>cp .env.template .env</code></pre>
                     </li>
                     <li>Ensure you're running server from correct directory:
-                        <pre><code>cd /path/to/mongodb-agent-ai
+                        <pre><code>cd /path/to/mongodb-nl-query-ai-agent
 python3 -m mongodb_agent.api</code></pre>
                     </li>
                 </ol>
@@ -331,10 +331,10 @@ python3 -m mongodb_agent.api</code></pre>
                         <pre><code>source venv/bin/activate</code></pre>
                     </li>
                     <li>Check package installation:
-                        <pre><code>pip3 list | grep mongodb-agent-ai</code></pre>
+                        <pre><code>pip3 list | grep mongodb-nl-query-ai-agent</code></pre>
                     </li>
                     <li>Reinstall if needed:
-                        <pre><code>pip3 install --force-reinstall mongodb_agent_ai-1.0.0-py3-none-any.whl</code></pre>
+                        <pre><code>pip3 install --force-reinstall mongodb-nl-query-ai-agent-1.0.0-py3-none-any.whl</code></pre>
                     </li>
                 </ol>
             </div>
