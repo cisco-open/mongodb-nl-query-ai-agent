@@ -2,6 +2,7 @@
 # Copyright (c) 2026 Cisco Systems, Inc. and its affiliates
 
 """Pytest configuration and fixtures for mongodb_agent tests."""
+
 import pytest
 import os
 from unittest.mock import Mock, MagicMock
@@ -13,10 +14,10 @@ def mock_mongodb_client():
     client = MagicMock()
     db = MagicMock()
     collection = MagicMock()
-    
+
     client.__getitem__.return_value = db
     db.__getitem__.return_value = collection
-    
+
     return client
 
 
@@ -37,8 +38,8 @@ def sample_semantic_model():
         "fields": [
             {"name": "id", "type": "string", "description": "Unique identifier"},
             {"name": "name", "type": "string", "description": "Name field"},
-            {"name": "value", "type": "number", "description": "Numeric value"}
-        ]
+            {"name": "value", "type": "number", "description": "Numeric value"},
+        ],
     }
 
 
@@ -49,5 +50,5 @@ def test_config():
         "mongodb_uri": "mongodb://localhost:27017",
         "database_name": "test_db",
         "llm_provider": "test_provider",
-        "model_name": "test-model"
+        "model_name": "test-model",
     }
