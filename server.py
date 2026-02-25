@@ -6,6 +6,7 @@
 MongoDB Agent Server - Unified server for API and Documentation
 Serves both the REST API and HTML documentation in a single service
 """
+
 import os
 import sys
 from pathlib import Path
@@ -29,7 +30,7 @@ DOCS_DIR = BASE_DIR / "docs"
 # Mount documentation as static files (serves all .html, .css, .js automatically)
 if DOCS_DIR.exists():
     app.mount("/docs-static", StaticFiles(directory=str(DOCS_DIR), html=True), name="docs")
-    
+
     # Mount images separately for better caching
     images_dir = DOCS_DIR / "images"
     if images_dir.exists():
@@ -47,7 +48,7 @@ async def serve_home():
         "service": "MongoDB Agent",
         "version": "1.0.0",
         "api_docs": "/docs",
-        "documentation": "/docs-static/index.html"
+        "documentation": "/docs-static/index.html",
     }
 
 
@@ -63,14 +64,14 @@ async def serve_html(filename: str):
 
 if __name__ == "__main__":
     import uvicorn
-    
-    print("\n" + "="*70)
+
+    print("\n" + "=" * 70)
     print("🚀 MongoDB Agent - Unified API & Documentation Server")
-    print("="*70)
+    print("=" * 70)
     print("📖 Documentation: http://127.0.0.1:8001/")
     print("📡 API Endpoint:  http://127.0.0.1:8001/api/mongodb")
     print("📚 API Docs:      http://127.0.0.1:8001/docs")
     print("❤️  Health Check: http://127.0.0.1:8001/health")
-    print("="*70 + "\n")
-    
+    print("=" * 70 + "\n")
+
     uvicorn.run(app, host="127.0.0.1", port=8001, log_level="info")

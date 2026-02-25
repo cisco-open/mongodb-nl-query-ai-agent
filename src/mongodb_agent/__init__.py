@@ -4,7 +4,7 @@
 """
 MongoDB LangGraph Agent - Natural Language to MongoDB Query
 
-A reusable package for converting natural language queries to MongoDB aggregation 
+A reusable package for converting natural language queries to MongoDB aggregation
 pipelines using LangGraph, semantic models, and LLM agents.
 
 Public API:

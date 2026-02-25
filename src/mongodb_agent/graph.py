@@ -23,57 +23,61 @@ import sys
 import mongodb_agent.nodes.selector
 import mongodb_agent.nodes.query_executor
 import mongodb_agent.nodes.query_refiner
-import mongodb_agent.nodes.output_parser  
+import mongodb_agent.nodes.output_parser
 import mongodb_agent.nodes.router
 
-selector_module = sys.modules['mongodb_agent.nodes.selector']
-executor_module = sys.modules['mongodb_agent.nodes.query_executor']
-refiner_module = sys.modules['mongodb_agent.nodes.query_refiner']
-parser_module = sys.modules['mongodb_agent.nodes.output_parser']
-router_module = sys.modules['mongodb_agent.nodes.router']
+selector_module = sys.modules["mongodb_agent.nodes.selector"]
+executor_module = sys.modules["mongodb_agent.nodes.query_executor"]
+refiner_module = sys.modules["mongodb_agent.nodes.query_refiner"]
+parser_module = sys.modules["mongodb_agent.nodes.output_parser"]
+router_module = sys.modules["mongodb_agent.nodes.router"]
 
 
 def build_graph(config: Config):
     """
     Build the MongoDB Agent StateGraph
-    
+
     Flow:
         START → ingress → selector → query_executor → [route] → output_parser → END
                                               ↓
                                       [error] → query_refiner → (retry executor)
                                               ↓
                                       [fatal_error] → END
-    
+
     Args:
         config: Configuration object
-    
+
     Returns:
         Compiled StateGraph
     """
     logger = logging.getLogger(__name__)
-    logger.info(f"Building graph with config: vector_db={config.vector_db}, llm={config.llm_provider}")
-    
+    logger.info(
+        f"Building graph with config: vector_db={config.vector_db}, llm={config.llm_provider}"
+    )
+
     # Initialize global services (will be accessible in nodes via globals)
     llm = get_llm(config)
     vector_client = get_vector_client(config)
     mongodb_client = get_mongodb_client(config)
-    
+
     # Set global variables in node modules
     selector_module.llm = llm
     selector_module.vector_client = vector_client
     selector_module.config = config
-    
+
     executor_module.mongodb_client = mongodb_client
     executor_module.config = config
-    
+
     refiner_module.llm = llm
     refiner_module.config = config
-    
+
     parser_module.llm = llm
     parser_module.config = config
-    
-    logger.info(f"DEBUG: Set selector_module.config.semantic_model_path = {config.semantic_model_path}")
-    
+
+    logger.info(
+        f"DEBUG: Set selector_module.config.semantic_model_path = {config.semantic_model_path}"
+    )
+
     # Build StateGraph
     builder = StateGraph(
         state_schema=AgentState,
@@ -81,7 +85,7 @@ def build_graph(config: Config):
         input_schema=InputSchema,
         output_schema=ResponseSchema,
     )
-    
+
     def ingress(inputs: InputSchema) -> AgentState:
         """Initialize state from user input"""
         logger.info(f"Ingress: question={inputs['question'][:50]}...")
@@ -104,30 +108,30 @@ def build_graph(config: Config):
             "error": "",
             "exception_class": "",
         }
-    
+
     # Add nodes
     builder.add_node("ingress", ingress)
     builder.add_node("selector", selector_module.selector)
     builder.add_node("query_executor", executor_module.query_executor)
     builder.add_node("query_refiner", refiner_module.query_refiner)
     builder.add_node("output_parser", parser_module.output_parser)
-    
+
     # Add edges
     builder.add_edge(START, "ingress")
     builder.add_edge("ingress", "selector")
     builder.add_edge("selector", "query_executor")  # Simplified flow: skip query_builder
-    
+
     # Conditional routing from query_executor
     builder.add_conditional_edges(
         "query_executor",
         router_module.route_to_decide,
         {"success": "output_parser", "error": "query_refiner", "fatal_error": END},
     )
-    
+
     builder.add_edge("query_refiner", "query_executor")
     builder.add_edge("output_parser", END)
     builder.set_entry_point("ingress")
-    
+
     # Compile
     try:
         compiled_graph = builder.compile()

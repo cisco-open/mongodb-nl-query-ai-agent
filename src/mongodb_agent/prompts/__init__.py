@@ -17,16 +17,11 @@ def get_current_date() -> str:
 
 
 def build_selector_prompt(
-    context: str,
-    fk_str: str,
-    question: str,
-    evidence: str,
-    metrics: str,
-    verified_queries: str
+    context: str, fk_str: str, question: str, evidence: str, metrics: str, verified_queries: str
 ) -> str:
     """
     Build the MongoDB selector prompt for query generation.
-    
+
     Args:
         context: Database schema/collection information
         fk_str: Relationship information
@@ -34,12 +29,12 @@ def build_selector_prompt(
         evidence: Custom instructions
         metrics: Available metrics
         verified_queries: Pre-verified query examples
-        
+
     Returns:
         Formatted prompt string
     """
     current_date = get_current_date()
-    
+
     template = """
 You are a MongoDB expert and highly skilled MongoDB Query generator.
 
@@ -212,15 +207,15 @@ IMPORTANT:
 - Never use JavaScript object format
 - Include all required fields: mongodb_query, collection_name, database_name, parameters, entities, query_type
 """
-    
+
     # Escape curly braces in ALL string variables to prevent format() from treating them as placeholders
     # Replace single { and } with double {{ and }} but preserve actual format placeholders
-    context_escaped = context.replace('{', '{{').replace('}', '}}')
-    fk_str_escaped = fk_str.replace('{', '{{').replace('}', '}}')
-    verified_queries_escaped = verified_queries.replace('{', '{{').replace('}', '}}')
-    evidence_escaped = evidence.replace('{', '{{').replace('}', '}}')
-    metrics_escaped = metrics.replace('{', '{{').replace('}', '}}')
-    
+    context_escaped = context.replace("{", "{{").replace("}", "}}")
+    fk_str_escaped = fk_str.replace("{", "{{").replace("}", "}}")
+    verified_queries_escaped = verified_queries.replace("{", "{{").replace("}", "}}")
+    evidence_escaped = evidence.replace("{", "{{").replace("}", "}}")
+    metrics_escaped = metrics.replace("{", "{{").replace("}", "}}")
+
     return template.format(
         current_date=current_date,
         context=context_escaped,
@@ -228,21 +223,16 @@ IMPORTANT:
         question=question,
         evidence=evidence_escaped,
         metrics=metrics_escaped,
-        verified_queries=verified_queries_escaped
+        verified_queries=verified_queries_escaped,
     )
 
 
 def build_refiner_prompt(
-    query: str,
-    desc_str: str,
-    fk_str: str,
-    sql: str,
-    error: str,
-    exception_class: str
+    query: str, desc_str: str, fk_str: str, sql: str, error: str, exception_class: str
 ) -> str:
     """
     Build the MongoDB refiner prompt for fixing query errors.
-    
+
     Args:
         query: User's original question
         desc_str: Database schema information
@@ -250,7 +240,7 @@ def build_refiner_prompt(
         sql: Original MongoDB query that failed
         error: Error message from execution
         exception_class: Type of exception
-        
+
     Returns:
         Formatted prompt string
     """
@@ -312,28 +302,25 @@ IMPORTANT:
 
 【correct MongoDB Query】
 """
-    
+
     return template.format(
         query=query,
         desc_str=desc_str,
         fk_str=fk_str,
         sql=sql,
         error=error,
-        exception_class=exception_class
+        exception_class=exception_class,
     )
 
 
-def build_output_parser_prompt(
-    user_query: str,
-    query_result: str
-) -> str:
+def build_output_parser_prompt(user_query: str, query_result: str) -> str:
     """
     Build the output parser prompt for formatting results.
-    
+
     Args:
         user_query: User's original question
         query_result: Raw query result data
-        
+
     Returns:
         Formatted prompt string
     """
@@ -368,8 +355,5 @@ General rules:
 
 Response:
 """
-    
-    return template.format(
-        user_query=user_query,
-        query_result=query_result
-    )
+
+    return template.format(user_query=user_query, query_result=query_result)

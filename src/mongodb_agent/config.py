@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 @dataclass
 class Config:
     """MongoDB Agent Configuration"""
-    
+
     # LLM Provider Configuration
     llm_provider: Literal["azure", "openai", "anthropic", "local"] = "azure"
     azure_endpoint: Optional[str] = None
@@ -29,42 +29,42 @@ class Config:
     azure_api_version: str = "2024-02-15-preview"
     openai_api_key: Optional[str] = None
     openai_model: str = "gpt-4o-mini"
-    
+
     # Vector Database Configuration
     vector_db: Literal["weaviate", "local", "chroma", "pinecone"] = "local"
     weaviate_url: Optional[str] = None
     weaviate_api_key: Optional[str] = None
-    
+
     # MongoDB Connection Configuration
     mongodb_connection_type: Literal["mcp", "direct"] = "mcp"
-    
+
     # MongoDB MCP Configuration
     mongodb_mcp_endpoint: str = "http://localhost:3000/mongodb/query"
     mongodb_oauth_token_url: Optional[str] = None
     mongodb_client_id: Optional[str] = None
     mongodb_client_secret: Optional[str] = None
-    
+
     # Direct MongoDB Configuration
     mongodb_uri: Optional[str] = None
     mongodb_database: Optional[str] = None
-    
+
     # Semantic Model Configuration
     semantic_model_source: Literal["weaviate", "local_files", "s3", "git"] = "local_files"
     semantic_model_path: str = "./semantic_models"
-    
+
     # Optimization Settings
     enable_token_cache: bool = True
     token_cache_ttl: int = 3000  # 50 minutes
     max_schema_fields: int = 30
     max_retry_attempts: int = 1
-    
+
     # Feature Flags
     skip_conjur_auth: bool = True
     force_local_v2_files: bool = False
-    
+
     # Logging
     log_level: str = "INFO"
-    
+
     @classmethod
     def from_env(cls, env: str = "dev") -> "Config":
         """Load configuration from environment variables"""
@@ -80,7 +80,9 @@ class Config:
             weaviate_url=os.getenv("WEAVIATE_URL"),
             weaviate_api_key=os.getenv("WEAVIATE_API_KEY"),
             mongodb_connection_type=os.getenv("MONGODB_CONNECTION_TYPE", "mcp"),
-            mongodb_mcp_endpoint=os.getenv("MONGODB_MCP_ENDPOINT", "http://localhost:3000/mongodb/query"),
+            mongodb_mcp_endpoint=os.getenv(
+                "MONGODB_MCP_ENDPOINT", "http://localhost:3000/mongodb/query"
+            ),
             mongodb_oauth_token_url=os.getenv("MONGODB_OAUTH_TOKEN_URL"),
             mongodb_client_id=os.getenv("MONGODB_CLIENT_ID"),
             mongodb_client_secret=os.getenv("MONGODB_CLIENT_SECRET"),
@@ -95,7 +97,7 @@ class Config:
             force_local_v2_files=os.getenv("FORCE_LOCAL_V2_FILES", "false").lower() == "true",
             log_level=os.getenv("LOG_LEVEL", "INFO"),
         )
-    
+
     @classmethod
     def from_legacy_env(cls, env: str) -> "Config":
         """
@@ -103,20 +105,22 @@ class Config:
         Maintains backward compatibility with existing deployments
         """
         return cls.from_env(env)
-    
+
     def validate(self) -> None:
         """Validate configuration"""
         if self.llm_provider == "azure":
             if not self.azure_endpoint or not self.azure_api_key:
-                raise ValueError("Azure OpenAI requires AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY")
-        
+                raise ValueError(
+                    "Azure OpenAI requires AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY"
+                )
+
         if self.llm_provider == "openai":
             if not self.openai_api_key:
                 raise ValueError("OpenAI requires OPENAI_API_KEY")
-        
+
         if self.vector_db == "weaviate" and not self.weaviate_url:
             raise ValueError("Weaviate requires WEAVIATE_URL")
-        
+
         if self.mongodb_connection_type == "direct":
             if not self.mongodb_uri:
                 raise ValueError("Direct MongoDB connection requires MONGODB_URI")

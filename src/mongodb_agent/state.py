@@ -18,6 +18,7 @@ from langgraph.graph.message import add_messages
 
 class AgentState(TypedDict):
     """Internal state for MongoDB Agent graph"""
+
     file_name: str
     messages: Annotated[list[AIMessage], add_messages]
     iterations: int
@@ -42,6 +43,7 @@ class AgentState(TypedDict):
 
 class InputSchema(TypedDict):
     """User input schema"""
+
     question: str
     yaml_file_name: str
     db_details: dict
@@ -49,6 +51,7 @@ class InputSchema(TypedDict):
 
 class ResponseSchema(TypedDict, total=False):
     """Agent response schema"""
+
     query_result: str
     raw_mongo_result: Optional[list]  # Actual MongoDB results data
     error: Optional[str]
