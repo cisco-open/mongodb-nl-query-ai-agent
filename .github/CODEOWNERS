@@ -1,0 +1,36 @@
+# CODEOWNERS
+# These owners will be the default owners for everything in the repo
+# They will be requested for review when someone opens a pull request
+#
+# Maintainers:
+# - Palak Langer (palanger@cisco.com)
+# - Shobha Deepthi V (@vsdeepthi)
+# - Praveen Kumar Kalamani (@praveenk20)
+
+# Default owners for everything in the repo
+# Note: Add Palak Langer's GitHub username when available
+* @vsdeepthi @praveenk20
+
+# Documentation files
+*.md @vsdeepthi @praveenk20
+/docs/ @vsdeepthi @praveenk20
+
+# Configuration files
+*.yaml @vsdeepthi @praveenk20
+*.yml @vsdeepthi @praveenk20
+.env.template @vsdeepthi @praveenk20
+.env.example @vsdeepthi @praveenk20
+
+# Python package files
+setup.py @vsdeepthi @praveenk20
+pyproject.toml @vsdeepthi @praveenk20
+requirements.txt @vsdeepthi @praveenk20
+
+# GitHub workflows and CI/CD
+/.github/ @praveenk20
+
+# Core source code
+/src/mongodb_agent/ @vsdeepthi @praveenk20
+
+# Tests
+/tests/ @vsdeepthi @praveenk20
