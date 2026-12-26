@@ -11,6 +11,7 @@ This node:
 4. Increments iteration counter
 """
 
+import json
 import logging
 from typing import Dict, Any
 
@@ -72,7 +73,18 @@ def query_refiner(state: Dict[str, Any]) -> Dict[str, Any]:
         # 4. Parse corrected query
         from mongodb_agent.utils.parsers import parse_mongodb_query_from_string
 
-        corrected_query = parse_mongodb_query_from_string(full_response)
+        parsed = parse_mongodb_query_from_string(full_response)
+        # Keep the executor's string contract. The parser's aggregation_pipeline
+        # can be a fallback count even when mongodb_query contains a JSON array.
+        corrected_query = parsed["mongodb_query"]
+        if isinstance(corrected_query, list):
+            corrected_query = json.dumps(corrected_query)
+        if (
+            parsed["query_type"] == "error"
+            or not isinstance(corrected_query, str)
+            or not corrected_query.strip()
+        ):
+            raise ValueError("No corrected MongoDB query generated")
 
         # 5. Return updated state
         return {
@@ -83,4 +95,8 @@ def query_refiner(state: Dict[str, Any]) -> Dict[str, Any]:
 
     except Exception as e:
         logger.exception(f"❌ Query refiner error: {e}")
-        return {"error": f"Refiner error: {str(e)}", "iterations": state.get("iterations", 0) + 1}
+        return {
+            "sql_query": "",
+            "error": f"Refiner error: {str(e)}",
+            "iterations": state.get("iterations", 0) + 1,
+        }
