@@ -9,6 +9,7 @@ collection filtering, and relationship handling.
 """
 
 import logging
+from pathlib import Path
 import re
 from typing import Dict, Any, List, Tuple, Optional, Set
 import yaml
@@ -89,6 +90,23 @@ class YAMLSemanticProcessor:
 
         # Return default rules if no specific type matched
         return query_type_rules.get("default", {})
+
+
+def read_local_model(model_name: str, model_dir: str) -> str:
+    """Read YAML text from an explicit path, the local models folder, or the configured folder."""
+    cwd = Path.cwd()
+    for path in (
+        Path(model_name),
+        cwd / "semantic_models" / model_name,
+        Path(model_dir) / model_name,
+    ):
+        if path.is_file():
+            return path.read_text(encoding="utf-8")
+
+    raise FileNotFoundError(
+        f"YAML file not found: {model_name}\n"
+        f"Searched in:\n  - {cwd}/semantic_models/\n  - {cwd}/\n  - {model_dir}/"
+    )
 
 
 def load_semantic_model(yaml_input: Any) -> Dict[str, Any]:

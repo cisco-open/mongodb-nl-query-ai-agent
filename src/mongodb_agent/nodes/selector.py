@@ -16,7 +16,6 @@ This node:
 Extracted from mongodb_structure_agent/utils/nodes.py lines 63-400
 """
 
-import os
 import logging
 import yaml
 from typing import Dict, Any
@@ -24,6 +23,7 @@ from langchain_core.messages import AIMessage
 
 from mongodb_agent.state import AgentState
 from mongodb_agent.semantic_models import process_semantic_model
+from mongodb_agent.semantic_models.loader import read_local_model
 from mongodb_agent.prompts import build_selector_prompt
 from mongodb_agent.utils.parsers import parse_json, extract_array_fields
 
@@ -113,39 +113,9 @@ def selector(state: AgentState) -> Dict[str, Any]:
             if yaml_file_name:
                 logger.info(f"Loading YAML from local file: {yaml_file_name}")
 
-                # Try multiple path resolution strategies
-                # Priority: CWD/semantic_models (for distribution users) > package semantic_models > config path
-                cwd = os.getcwd()
                 semantic_model_dir = getattr(config, "semantic_model_path", "semantic_models")
-
-                possible_paths = [
-                    yaml_file_name,  # Use as-is (for absolute paths)
-                    os.path.join(
-                        cwd, "semantic_models", yaml_file_name
-                    ),  # CWD/semantic_models/ (PRIORITY for distribution)
-                    os.path.join(cwd, yaml_file_name),  # Relative to CWD
-                    os.path.join(semantic_model_dir, yaml_file_name),  # From config
-                ]
-
-                # Find the first existing file
-                resolved_path = None
-                logger.info(f"DEBUG: Trying paths: {possible_paths}")
-                for path in possible_paths:
-                    logger.info(f"DEBUG: Checking path: {path}, exists={os.path.exists(path)}")
-                    if os.path.exists(path):
-                        resolved_path = path
-                        logger.info(f"✅ Found YAML file at: {resolved_path}")
-                        break
-
-                if resolved_path:
-                    with open(resolved_path, "r") as f:
-                        text = f.read()
-                    logger.info(f"Loaded {len(text)} characters from file")
-                else:
-                    raise FileNotFoundError(
-                        f"YAML file not found: {yaml_file_name}\n"
-                        f"Searched in:\n  - {cwd}/semantic_models/\n  - {cwd}/\n  - {semantic_model_dir}/"
-                    )
+                text = read_local_model(yaml_file_name, semantic_model_dir)
+                logger.info(f"Loaded {len(text)} characters from file")
             else:
                 raise ValueError("No yaml_file_name provided")
 

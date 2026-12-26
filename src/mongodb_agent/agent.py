@@ -26,6 +26,7 @@ from typing import Optional, Dict, Any
 
 from mongodb_agent.config import Config
 from mongodb_agent.graph import build_graph
+from mongodb_agent.semantic_models.loader import read_local_model
 from mongodb_agent.state import InputSchema, ResponseSchema
 
 
@@ -125,15 +126,12 @@ class MongoDBAgent:
 
     def get_semantic_model(self, model_name: str) -> str:
         """
-        Retrieve a semantic model YAML
+        Retrieve a local semantic model as YAML text.
 
         Args:
-            model_name: Name of the semantic model
+            model_name: File name or path to the semantic model
 
         Returns:
             YAML content as string
         """
-        # This will be implemented to load from vector DB or local files
-        from mongodb_agent.semantic_models.loader import load_semantic_model
-
-        return load_semantic_model(model_name, self.config)
+        return read_local_model(model_name, self.config.semantic_model_path)
